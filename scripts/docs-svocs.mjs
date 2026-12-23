@@ -3,11 +3,13 @@ import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { posix, relative, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
+import { applySvocsStyle } from './svocs-style.mjs'
 import { escapeSvelteMarkdown } from './escape-svelte-markdown.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const site = resolve(root, 'website')
 const manual = resolve(root, 'docs/content')
+const overlay = resolve(root, 'docs/svocs')
 const command = process.argv[2] ?? 'check'
 
 function run(file, args, cwd = root) {
@@ -136,6 +138,7 @@ async function normalizeGeneratedApi(apiDirectory) {
 
 async function prepare() {
   await check()
+  await applySvocsStyle(site, overlay)
   const content = resolve(site, 'content')
   await rm(content, { recursive: true, force: true })
   await cp(manual, content, { recursive: true })

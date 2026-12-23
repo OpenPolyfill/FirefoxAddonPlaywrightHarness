@@ -4,7 +4,8 @@
 	import type { Snippet } from 'svelte';
 	import SearchBox from '#lib/themes/docs/SearchBox.svelte';
 	import SearchDialog from '#lib/themes/docs/search/SearchDialog.svelte';
-	import ThemeToggle from '#lib/themes/docs/ThemeToggle.svelte';
+	import AyuThemeSelector from '#lib/themes/docs/AyuThemeSelector.svelte';
+	import '../ayu.css';
 	import { REPO_URL, SITE_NAME, SITE_URL } from '#lib/site.js';
 	import { withoutBase } from '#lib/core/base-path.js';
 
@@ -48,7 +49,7 @@
 	<!-- The same on every page, so kept out of the search index. -->
 	<header data-pagefind-ignore>
 		<div class="topbar">
-			<a class="brand" href={resolve('/')}>
+			<a class="brand" href={resolve('/docs')}>
 				{SITE_NAME}
 			</a>
 
@@ -56,7 +57,7 @@
 				<div class="search-wrap">
 					<SearchBox onOpen={() => searchDialog?.open()} />
 				</div>
-				<ThemeToggle />
+				<AyuThemeSelector />
 				{#if REPO_URL}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external URL -->
 					<a

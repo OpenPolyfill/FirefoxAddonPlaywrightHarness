@@ -1,5 +1,5 @@
 export const SITE_NAME = 'Firefox Addon Playwright Harness';
-export const SITE_DESCRIPTION = 'Documentation built with SVOCS.';
+export const SITE_DESCRIPTION = 'Playwright fixtures for testing Firefox WebExtensions.';
 
 /**
  * Your production URL, e.g. 'https://docs.example.com' — no trailing
